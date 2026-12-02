@@ -7,7 +7,13 @@ namespace PersonLibrary
     /// </summary>
     public class ConsoleInputProvider : IInputProvider
     {
-        public string ReadLine()
+        /// <summary>
+        /// Считывает строку из консоли.
+        /// </summary>
+        /// <returns>
+        /// Введённая строка или null при завершении потока.
+        /// </returns>
+        public string? ReadLine()
         {
             return Console.ReadLine();
         }

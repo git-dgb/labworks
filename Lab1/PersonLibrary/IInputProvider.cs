@@ -8,6 +8,9 @@
         /// <summary>
         /// Возвращает следующую строку ввода.
         /// </summary>
-        string ReadLine();
+        /// <returns>
+        /// Строка ввода или null при завершении потока.
+        /// </returns>
+        string? ReadLine();
     }
 }
