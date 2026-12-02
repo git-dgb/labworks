@@ -51,8 +51,8 @@ internal class Program
         secondList.Add(person5);
         secondList.Add(person6);
 
-        PrintList(firstList, "Первый список:");
-        PrintList(secondList, "Второй список:");
+        PrintList(firstList, "Первый список:", consoleOutput);
+        PrintList(secondList, "Второй список:", consoleOutput);
 
         WaitForKey();
 
@@ -71,7 +71,8 @@ internal class Program
 
         PrintList(
             firstList,
-            "Первый список после добавления новой персоны:");
+            "Первый список после добавления новой персоны:", 
+            consoleOutput);
 
         WaitForKey();
 
@@ -86,8 +87,8 @@ internal class Program
         Person personToCopy = firstList.GetPerson(1);
         secondList.Add(personToCopy);
 
-        PrintList(firstList, "Первый список:");
-        PrintList(secondList, "Второй список:");
+        PrintList(firstList, "Первый список:", consoleOutput);
+        PrintList(secondList, "Второй список:", consoleOutput);
 
         WaitForKey();
 
@@ -103,8 +104,8 @@ internal class Program
             firstList.Remove(personToCopy);
         }
 
-        PrintList(firstList, "Первый список:");
-        PrintList(secondList, "Второй список:");
+        PrintList(firstList, "Первый список:", consoleOutput);
+        PrintList(secondList, "Второй список:", consoleOutput);
 
         WaitForKey();
 
@@ -117,28 +118,35 @@ internal class Program
 
         PrintList(
             secondList,
-            $"Второй список (количество человек — {secondList.Count}):");
+            $"Второй список (количество человек — {secondList.Count}):", 
+            consoleOutput);
     }
 
     //TODO: XML+
     /// <summary>
     /// Выводит содержимое списка с указанным заголовком.
     /// </summary>
-    private static void PrintList(PersonList list, string title)
+    /// <param name="list">Выводимый список.</param>
+    /// <param name="title">Заголовок списка.</param>
+    /// <param name="output">Приёмник вывода.</param>
+    private static void PrintList(
+        PersonList list,
+        string title,
+        IOutputProvider output)
     {
-        Console.WriteLine(title);
+        ArgumentNullException.ThrowIfNull(list);
+        ArgumentNullException.ThrowIfNull(output);
+
+        output.WriteLine(title);
 
         for (int i = 0; i < list.Count; i++)
         {
-            Person? person = list.GetPerson(i);
+            Person person = list.GetPerson(i);
 
-            if (person != null)
-            {
-                Console.WriteLine(
-                    $"{person.FirstName} {person.LastName}, " +
-                    $"{person.Age}, {person.Gender}");
-            }
+            person.Print(output);
         }
+
+        output.WriteLine(string.Empty);
     }
 
     //TODO: XML+
