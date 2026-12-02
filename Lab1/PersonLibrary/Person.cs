@@ -239,7 +239,8 @@ namespace PersonLibrary
 
             while (true)
             {
-                string? line = input.ReadLine();
+                string line = input.ReadLine()
+                    ?? throw new EndOfStreamException();
 
                 if (int.TryParse(line, out int age))
                 {
@@ -248,9 +249,9 @@ namespace PersonLibrary
                         Age = age;
                         break;
                     }
-                    catch (ArgumentOutOfRangeException)
+                    catch (ArgumentOutOfRangeException exception)
                     {
-                        Console.WriteLine("Ошибка! Возраст не может быть отрицательным.");
+                        Console.WriteLine($"Ошибка! {exception.Message}");
                     }
                 }
                 else
