@@ -452,5 +452,32 @@ namespace PersonLibrary
                 ?? throw new EndOfStreamException(
                     "Поток ввода завершён.");
         }
+
+        /// <summary>
+        /// Возвращает строковое представление информации о человеке.
+        /// </summary>
+        /// <returns>Строка с характеристиками человека.</returns>
+        public string GetInfo()
+        {
+            string genderText;
+
+            switch (Gender)
+            {
+                case Gender.Male:
+                    genderText = "Мужской";
+                    break;
+
+                case Gender.Female:
+                    genderText = "Женский";
+                    break;
+
+                default:
+                    throw new InvalidOperationException(
+                        "Неизвестное значение пола.");
+            }
+
+            return $"{FirstName} {LastName}, " +
+                $"возраст: {Age}, пол: {genderText}";
+        }
     }
 }
