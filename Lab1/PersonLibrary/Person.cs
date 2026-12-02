@@ -216,81 +216,52 @@ namespace PersonLibrary
 
         //TODO: refactor+
         /// <summary>
-        /// Считывает данные о человеке с консоли.
-        /// Проверяет корректность введённых значений.
+        /// Считывает и проверяет данные о человеке.
         /// </summary>
-        public void Read(IInputProvider input)
+        /// <param name="input">Источник ввода.</param>
+        /// <param name="output">Приёмник вывода.</param>
+        public void Read(
+            IInputProvider input,
+            IOutputProvider output)
         {
-            Console.WriteLine("Введите имя человека:");
+            ArgumentNullException.ThrowIfNull(input);
+            ArgumentNullException.ThrowIfNull(output);
 
-            while (true)
+            ReadWithRetry(() =>
             {
-                Console.WriteLine("Введите имя человека:");
+                string firstName = ReadRequiredLine(
+                    input, output, "Введите имя человека:");
 
-                string firstName = input.ReadLine()
-                    ?? throw new EndOfStreamException();
+                string lastName = ReadRequiredLine(
+                    input, output, "Введите фамилию человека:");
 
-                Console.WriteLine("Введите фамилию человека:");
+                SetFullName(firstName, lastName);
+            }, output);
 
-                string lastName = input.ReadLine()
-                    ?? throw new EndOfStreamException();
-
-                try
-                {
-                    SetFullName(firstName, lastName);
-                    break;
-                }
-                catch (ArgumentException exception)
-                {
-                    Console.WriteLine($"Ошибка! {exception.Message}");
-                }
-            }
-
-            Console.WriteLine("Введите возраст человека:");
-
-            while (true)
+            ReadWithRetry(() =>
             {
-                string line = input.ReadLine()
-                    ?? throw new EndOfStreamException();
+                string line = ReadRequiredLine(
+                    input, output,
+                    $"Введите возраст от {MinAge} до {MaxAge} лет:");
 
-                if (int.TryParse(line, out int age))
+                if (!int.TryParse(line, out int age))
                 {
-                    try
-                    {
-                        Age = age;
-                        break;
-                    }
-                    catch (ArgumentOutOfRangeException exception)
-                    {
-                        Console.WriteLine($"Ошибка! {exception.Message}");
-                    }
+                    throw new FormatException(
+                        "Введите целое число.");
                 }
-                else
-                {
-                    Console.WriteLine("Ошибка! Введите целое число.");
-                }
-            }
 
-            Console.WriteLine("Введите пол человека (Male или Female):");
+                Age = age;
+            }, output);
 
-            while (true)
+            ReadWithRetry(() =>
             {
-                string line = input.ReadLine()
-                    ?? throw new EndOfStreamException();
+                string line = ReadRequiredLine(
+                    input, output,
+                    "Введите пол человека " +
+                    "(1 — Мужской, 2 — Женский):");
 
-                line = line.Trim();
-
-                if (Enum.TryParse<Gender>(line, true, out Gender gender)
-                    && Enum.IsDefined(gender)
-                    && string.Equals(line, gender.ToString(),
-                        StringComparison.OrdinalIgnoreCase))
-                {
-                    Gender = gender;
-                    break;
-                }
-
-                Console.WriteLine("Ошибка! Введите Male или Female.");
-            }
+                Gender = ParseGender(line);
+            }, output);
         }
 
         /// <summary>
@@ -479,6 +450,55 @@ namespace PersonLibrary
 
             return $"{FirstName} {LastName}, " +
                 $"возраст: {Age}, пол: {genderText}";
+        }
+
+        /// <summary>
+        /// Преобразует строковое представление пола
+        /// в значение перечисления Gender.
+        /// </summary>
+        /// <param name="input">Введённая строка.</param>
+        /// <returns>Значение пола человека.</returns>
+        /// <exception cref="ArgumentException">
+        /// Введено недопустимое значение.
+        /// </exception>
+        private static Gender ParseGender(string input)
+        {
+            return input.Trim().ToLowerInvariant() switch
+            {
+                "1" or "male" or "мужской" => Gender.Male,
+
+                "2" or "female" or "женский" => Gender.Female,
+
+                _ => throw new ArgumentException(
+                    "Введите 1 (Мужской) или 2 (Женский).")
+            };
+        }
+
+        /// <summary>
+        /// Повторяет действие до его успешного выполнения.
+        /// </summary>
+        /// <param name="action">Выполняемое действие.</param>
+        /// <param name="output">Приёмник вывода.</param>
+        private static void ReadWithRetry(
+            Action action,
+            IOutputProvider output)
+        {
+            while (true)
+            {
+                try
+                {
+                    action();
+                    return;
+                }
+                catch (ArgumentException exception)
+                {
+                    output.WriteLine($"Ошибка! {exception.Message}");
+                }
+                catch (FormatException exception)
+                {
+                    output.WriteLine($"Ошибка! {exception.Message}");
+                }
+            }
         }
     }
 }

@@ -11,8 +11,11 @@ internal class Program
         /// </summary>
         IInputProvider consoleInput = new ConsoleInputProvider();
         IOutputProvider consoleOutput = new ConsoleOutputProvider();
-        Person newPerson = new Person("Иван", "Иванов", 0, Gender.Male);
-        newPerson.Read(consoleInput);
+
+        Person newPerson = new Person(
+            "Иван", "Иванов", 0, Gender.Male);
+
+        newPerson.Read(consoleInput, consoleOutput);
         newPerson.Print(consoleOutput);
 
         WaitForKey();
