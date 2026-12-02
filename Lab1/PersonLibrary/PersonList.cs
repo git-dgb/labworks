@@ -49,6 +49,13 @@
         /// <param name="person">Персона, которую необходимо добавить.</param>
         public void Add(Person person)
         {
+            if (person == null)
+            {
+                throw new ArgumentNullException(
+                    nameof(person),
+                    "Нельзя добавить пустой объект в список.");
+            }
+
             if (_count == _persons.Length)
             {
                 //TODO: to const+
