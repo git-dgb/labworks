@@ -81,15 +81,7 @@ namespace PersonLibrary
             set
             {
                 //TODO: validation+
-                if (!ValidateName(value))
-                {
-                    throw new ArgumentException(
-                        "Имя может содержать только русские и " +
-                        "английские буквы, пробелы и дефисы.",
-                        nameof(value));
-                }
-
-                _firstName = NormalizeName(value);
+                SetFullName(value, _lastName);
             }
         }
 
@@ -105,15 +97,7 @@ namespace PersonLibrary
             set
             {
                 //TODO: validation+
-                if (!ValidateName(value))
-                {
-                    throw new ArgumentException(
-                        "Фамилия может содержать только русские и " +
-                        "английские буквы, пробелы и дефисы.",
-                        nameof(value));
-                }
-
-                _lastName = NormalizeName(value);
+                SetFullName(_firstName, value);
             }
         }
 
