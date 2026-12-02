@@ -102,10 +102,7 @@ internal class Program
         Console.WriteLine(
             "Удаление второго человека из первого списка...");
 
-        if (personToCopy != null)
-        {
-            firstList.Remove(personToCopy);
-        }
+        firstList.Remove(personToCopy);
 
         PrintList(firstList, "Первый список:", consoleOutput);
         PrintList(secondList, "Второй список:", consoleOutput);

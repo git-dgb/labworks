@@ -100,6 +100,14 @@ namespace PersonLibrary
         /// <summary>
         /// Возвращает или задаёт имя человека.
         /// </summary>
+        /// <exception cref="ArgumentException">
+        /// Имя некорректно или написано другим алфавитом,
+        /// чем фамилия.
+        /// </exception>
+        /// <remarks>
+        /// При присваивании выполняется проверка
+        /// и нормализация имени.
+        /// </remarks>
         public string FirstName
         {
             get
@@ -116,6 +124,14 @@ namespace PersonLibrary
         /// <summary>
         /// Возвращает или задаёт фамилию человека.
         /// </summary>
+        /// <exception cref="ArgumentException">
+        /// Фамилия некорректна или написана другим алфавитом,
+        /// чем имя.
+        /// </exception>
+        /// <remarks>
+        /// При присваивании выполняется проверка
+        /// и нормализация фамилии.
+        /// </remarks>
         public string LastName
         {
             get
@@ -130,8 +146,13 @@ namespace PersonLibrary
         }
 
         /// <summary>
-        /// Возвращает или задаёт возраст человека.
+        /// Возвращает или задаёт возраст человека
+        /// в полных годах.
         /// </summary>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Возраст находится за пределами диапазона
+        /// от <see cref="MinAge"/> до <see cref="MaxAge"/>.
+        /// </exception>
         public int Age
         {
             get
@@ -188,6 +209,13 @@ namespace PersonLibrary
         /// <param name="lastName">Фамилия человека.</param>
         /// <param name="age">Возраст человека.</param>
         /// <param name="gender">Пол человека.</param>
+        /// <exception cref="ArgumentException">
+        /// Имя или фамилия некорректны либо написаны
+        /// разными алфавитами.
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Передано недопустимое значение возраста или пола.
+        /// </exception>
         public Person(
             string firstName,
             string lastName,
@@ -217,9 +245,19 @@ namespace PersonLibrary
         //TODO: refactor+
         /// <summary>
         /// Считывает и проверяет данные о человеке.
+        /// При некорректном вводе запрашивает данные повторно.
         /// </summary>
         /// <param name="input">Источник ввода.</param>
         /// <param name="output">Приёмник вывода.</param>
+        /// <exception cref="ArgumentNullException">
+        /// Источник ввода или приёмник вывода равен null.
+        /// </exception>
+        /// <exception cref="EndOfStreamException">
+        /// Поток ввода завершён до окончания ввода данных.
+        /// </exception>
+        /// <remarks>
+        /// Характеристики человека обновляются последовательно.
+        /// </remarks>
         public void Read(
             IInputProvider input,
             IOutputProvider output)
@@ -267,7 +305,12 @@ namespace PersonLibrary
         /// <summary>
         /// Создаёт человека со случайными характеристиками.
         /// </summary>
-        /// <returns>Новый объект человека.</returns>
+        /// <returns>Новый объект класса Person.</returns>
+        /// <remarks>
+        /// Возраст генерируется в диапазоне от
+        /// <see cref="MinRandomAge"/> до
+        /// <see cref="MaxRandomAge"/> включительно.
+        /// </remarks>
         public static Person GetRandomPerson()
         {
             Random random = Random.Shared;
@@ -426,9 +469,15 @@ namespace PersonLibrary
         }
 
         /// <summary>
-        /// Возвращает строковое представление информации о человеке.
+        /// Возвращает строковое представление информации
+        /// о человеке.
         /// </summary>
-        /// <returns>Строка с характеристиками человека.</returns>
+        /// <returns>
+        /// Строка, содержащая имя, фамилию, возраст и пол.
+        /// </returns>
+        /// <exception cref="InvalidOperationException">
+        /// Объект содержит неизвестное значение пола.
+        /// </exception>
         public string GetInfo()
         {
             string genderText;
@@ -476,9 +525,16 @@ namespace PersonLibrary
 
         /// <summary>
         /// Повторяет действие до его успешного выполнения.
+        /// При ошибке ввода выводит соответствующее сообщение.
         /// </summary>
         /// <param name="action">Выполняемое действие.</param>
         /// <param name="output">Приёмник вывода.</param>
+        /// <remarks>
+        /// Обрабатывает исключения
+        /// <see cref="ArgumentException"/> и
+        /// <see cref="FormatException"/>.
+        /// Остальные исключения передаются вызывающему коду.
+        /// </remarks>
         private static void ReadWithRetry(
             Action action,
             IOutputProvider output)
