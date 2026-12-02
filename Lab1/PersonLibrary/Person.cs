@@ -81,7 +81,11 @@ namespace PersonLibrary
         /// Возраст человека.
         /// </summary>
         private int _age;
-        //TODO: remove+
+        //TODO: remove+-
+        /// <summary>
+        /// Пол человека.
+        /// </summary>
+        private Gender _gender;
 
         /// <summary>
         /// Возвращает или задаёт имя человека.
@@ -144,7 +148,28 @@ namespace PersonLibrary
         /// <summary>
         /// Возвращает или задаёт пол человека.
         /// </summary>
-        public Gender Gender { get; set; }
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Передано недопустимое значение пола.
+        /// </exception>
+        public Gender Gender
+        {
+            get
+            {
+                return _gender;
+            }
+            set
+            {
+                if (!Enum.IsDefined(value))
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(value),
+                        value,
+                        "Передано недопустимое значение пола.");
+                }
+
+                _gender = value;
+            }
+        }
 
         /// <summary>
         /// Создаёт объект человека с заданными характеристиками.
@@ -246,7 +271,7 @@ namespace PersonLibrary
         {
             Random random = new Random();
             //TODO: to const+
-            int age = random.Next(MinAge, MaxAge + 1);
+            int age = random.Next(MinRandomAge, MaxRandomAge + 1);
 
             //TODO: refactor+
             Gender gender = random.Next(2) == 0 ? Gender.Male : Gender.Female;
