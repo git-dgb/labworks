@@ -322,5 +322,30 @@ namespace PersonLibrary
 
             return new string(symbols);
         }
+
+        /// <summary>
+        /// Проверяет совпадение алфавитов имени и фамилии.
+        /// </summary>
+        /// <param name="firstName">Имя человека.</param>
+        /// <param name="lastName">Фамилия человека.</param>
+        /// <exception cref="ArgumentException">
+        /// Имя и фамилия написаны разными алфавитами.
+        /// </exception>
+        private static void EnsureSameLanguage(
+            string firstName, string lastName)
+        {
+            bool firstNameIsRussian =
+                Regex.IsMatch(firstName, RussianNamePattern);
+
+            bool lastNameIsRussian =
+                Regex.IsMatch(lastName, RussianNamePattern);
+
+            if (firstNameIsRussian != lastNameIsRussian)
+            {
+                throw new ArgumentException(
+                    "Имя и фамилия должны быть написаны " +
+                    "на одном алфавите.");
+            }
+        }
     }
 }
