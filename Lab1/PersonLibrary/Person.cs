@@ -137,10 +137,13 @@ namespace PersonLibrary
         /// <param name="lastName">Фамилия человека.</param>
         /// <param name="age">Возраст человека.</param>
         /// <param name="gender">Пол человека.</param>
-        public Person(string firstName, string lastName, int age, Gender gender)
+        public Person(
+            string firstName,
+            string lastName,
+            int age,
+            Gender gender)
         {
-            FirstName = firstName;
-            LastName = lastName;
+            SetFullName(firstName, lastName);
             Age = age;
             Gender = gender;
         }
@@ -170,34 +173,25 @@ namespace PersonLibrary
 
             while (true)
             {
-                string? line = input.ReadLine();
+                Console.WriteLine("Введите имя человека:");
+
+                string firstName = input.ReadLine()
+                    ?? throw new EndOfStreamException();
+
+                Console.WriteLine("Введите фамилию человека:");
+
+                string lastName = input.ReadLine()
+                    ?? throw new EndOfStreamException();
 
                 try
                 {
-                    FirstName = line!;
+                    SetFullName(firstName, lastName);
                     break;
                 }
-                catch (ArgumentException)
+                catch (ArgumentException exception)
                 {
-                    Console.WriteLine("Ошибка! Имя может содержать только" +
-                        " русские и английские буквы, пробелы и дефисы.");
+                    Console.WriteLine($"Ошибка! {exception.Message}");
                 }
-            }
-
-            Console.WriteLine("Введите фамилию человека:");
-
-            while (true)
-            {
-                string? line = input.ReadLine();
-
-                if (ValidateName(line))
-                {
-                    LastName = NormalizeName(line!);
-                    break;
-                }
-
-                Console.WriteLine(
-                    "Ошибка! Фамилия может содержать только русские и английские буквы, пробелы и дефисы.");
             }
 
             Console.WriteLine("Введите возраст человека:");
