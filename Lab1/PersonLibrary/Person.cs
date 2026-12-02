@@ -127,11 +127,13 @@ namespace PersonLibrary
             set
             {
                 //TODO: validation+
-                if (value < 0)
+                if (value < MinAge || value > MaxAge)
                 {
                     throw new ArgumentOutOfRangeException(
                         nameof(value),
-                        "Возраст не может быть отрицательным.");
+                        value,
+                        $"Возраст должен быть в диапазоне " +
+                        $"от {MinAge} до {MaxAge} лет.");
                 }
 
                 _age = value;
