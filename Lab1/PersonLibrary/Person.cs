@@ -1,4 +1,6 @@
-﻿namespace PersonLibrary
+﻿using System.Text.RegularExpressions;
+
+namespace PersonLibrary
 {
     /// <summary>
     /// Представляет человека и содержит методы для работы с его данными.
@@ -10,6 +12,18 @@
         /// </summary>
         private const int MinAge = 18;
         private const int MaxAge = 100;
+
+        /// <summary>
+        /// Шаблон имени или фамилии на русском языке.
+        /// </summary>
+        private const string RussianNamePattern =
+            @"\A[а-яА-ЯёЁ]+(?:[ -][а-яА-ЯёЁ]+)*\z";
+
+        /// <summary>
+        /// Шаблон имени или фамилии на английском языке.
+        /// </summary>
+        private const string EnglishNamePattern =
+            @"\A[a-zA-Z]+(?:[ -][a-zA-Z]+)*\z";
 
         /// <summary>
         /// Статические поля для хранения имён и фамилий
@@ -59,7 +73,7 @@
             set
             {
                 //TODO: validation+
-                if (!IsValidName(value))
+                if (!ValidateName(value))
                 {
                     throw new ArgumentException(
                         "Имя может содержать только русские и " +
@@ -83,7 +97,7 @@
             set
             {
                 //TODO: validation+
-                if (!IsValidName(value))
+                if (!ValidateName(value))
                 {
                     throw new ArgumentException(
                         "Фамилия может содержать только русские и " +
@@ -184,7 +198,7 @@
             {
                 string? line = input.ReadLine();
 
-                if (IsValidName(line))
+                if (ValidateName(line))
                 {
                     LastName = NormalizeName(line!);
                     break;
@@ -248,36 +262,43 @@
         }
 
         /// <summary>
-        /// Проверяет, содержит ли строка допустимые символы для имени или фамилии.
+        /// Проверяет корректность имени или фамилии
+        /// и возвращает нормализованную строку.
         /// </summary>
         /// <param name="input">Проверяемая строка.</param>
-        /// <returns>True, если строка корректна; иначе False.</returns>
-        private static bool IsValidName(string? input)
+        /// <param name="fieldName">Название проверяемого поля.</param>
+        /// <returns>Нормализованное имя или фамилия.</returns>
+        /// <exception cref="ArgumentException">
+        /// Строка не соответствует требованиям.
+        /// </exception>
+        private static string ValidateName(
+            string? input, string fieldName)
         {
             if (string.IsNullOrWhiteSpace(input))
             {
-                return false;
+                throw new ArgumentException(
+                    $"{fieldName} не может быть пустым.",
+                    nameof(input));
             }
 
-            foreach (char symbol in input)
+            input = input.Trim();
+
+            bool isRussian = Regex.IsMatch(
+                input, RussianNamePattern);
+
+            bool isEnglish = Regex.IsMatch(
+                input, EnglishNamePattern);
+
+            if (!isRussian && !isEnglish)
             {
-                bool isRussian =
-                    (symbol >= 'А' && symbol <= 'Я') 
-                    || (symbol >= 'а' && symbol <= 'я') 
-                    || symbol == 'Ё' || symbol == 'ё';
-
-                bool isEnglish =
-                    (symbol >= 'A' && symbol <= 'Z') 
-                    || (symbol >= 'a' && symbol <= 'z');
-
-                if (!isRussian && !isEnglish 
-                    && symbol != ' ' && symbol != '-')
-                {
-                    return false;
-                }
+                throw new ArgumentException(
+                    $"{fieldName} должно содержать только русские " +
+                    "или только английские буквы. " +
+                    "Между словами допускается один пробел или дефис.",
+                    nameof(input));
             }
 
-            return true;
+            return NormalizeName(input);
         }
 
         /// <summary>

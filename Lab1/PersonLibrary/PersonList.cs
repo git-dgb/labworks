@@ -110,11 +110,13 @@
 
         /// <summary>
         /// Возвращает персону по указанному индексу.
-        /// Если индекс недопустим, возвращает null.
         /// </summary>
         /// <param name="index">Индекс искомой персоны.</param>
-        /// <returns>Найденная персона или null.</returns>
-        public Person? GetPerson(int index)
+        /// <returns>Найденная персона.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Индекс находится за пределами списка.
+        /// </exception>
+        public Person GetPerson(int index)
         {
             ValidateIndex(index);
 

@@ -83,16 +83,8 @@ internal class Program
             "Копирование второго человека из первого списка " +
             "в конец второго списка...");
 
-        Person? personToCopy = firstList.GetPerson(1);
-
-        if (personToCopy != null)
-        {
-            secondList.Add(personToCopy);
-        }
-        else
-        {
-            Console.WriteLine("Не удалось получить персону для копирования.");
-        }
+        Person personToCopy = firstList.GetPerson(1);
+        secondList.Add(personToCopy);
 
         PrintList(firstList, "Первый список:");
         PrintList(secondList, "Второй список:");
