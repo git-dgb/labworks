@@ -261,7 +261,25 @@ namespace PersonLibrary
             }
 
             Console.WriteLine("Введите пол человека (Male или Female):");
-            Gender = Enum.Parse<Gender>(Console.ReadLine());
+
+            while (true)
+            {
+                string line = input.ReadLine()
+                    ?? throw new EndOfStreamException();
+
+                line = line.Trim();
+
+                if (Enum.TryParse<Gender>(line, true, out Gender gender)
+                    && Enum.IsDefined(gender)
+                    && string.Equals(line, gender.ToString(),
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    Gender = gender;
+                    break;
+                }
+
+                Console.WriteLine("Ошибка! Введите Male или Female.");
+            }
         }
 
         /// <summary>
