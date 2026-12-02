@@ -91,9 +91,13 @@
                 _count--;
                 _persons[_count] = null!;
 
-                if (_count < _persons.Length / 2)
+                if (_count < _persons.Length / 2 &&
+                    _persons.Length > InitialCapacity)
                 {
-                    Resize(_count + GrowthStep);
+                    int newCapacity = Math.Max(
+                        InitialCapacity, _persons.Length / 2);
+
+                    Resize(newCapacity);
                 }
             }
         }
