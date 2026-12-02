@@ -8,10 +8,24 @@ namespace PersonLibrary
     public class Person
     {
         /// <summary>
-        /// Ввод границ возраста в константы класса
+        /// Минимальный допустимый возраст человека.
         /// </summary>
-        private const int MinAge = 18;
-        private const int MaxAge = 100;
+        private const int MinAge = 0;
+
+        /// <summary>
+        /// Максимальный допустимый возраст человека.
+        /// </summary>
+        private const int MaxAge = 123;
+
+        /// <summary>
+        /// Минимальный возраст при случайной генерации.
+        /// </summary>
+        private const int MinRandomAge = 18;
+
+        /// <summary>
+        /// Максимальный возраст при случайной генерации.
+        /// </summary>
+        private const int MaxRandomAge = 100;
 
         /// <summary>
         /// Шаблон имени или фамилии на русском языке.
