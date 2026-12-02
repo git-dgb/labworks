@@ -41,31 +41,40 @@ namespace PersonLibrary
             @"\A[a-zA-Z]+(?:[ -][a-zA-Z]+)*\z";
 
         /// <summary>
-        /// Статические поля для хранения имён и фамилий
+        /// Массив мужских имён для случайной генерации.
         /// </summary>
-        private static readonly string[] MaleNames =
-            {
-                "Иван", "Александр", "Дмитрий", "Сергей", "Михаил",
-                "Андрей", "Максим", "Артём", "Никита", "Владимир"
-            };
+        private static readonly string[] _maleNames =
+        {
+            "Иван", "Александр", "Дмитрий", "Сергей", "Михаил",
+            "Андрей", "Максим", "Артём", "Никита", "Владимир"
+        };
 
-        private static readonly string[] MaleSurnames =
-            {
-                "Иванов", "Петров", "Матвеев", "Смирнов", "Кузнецов",
-                "Попов", "Васильев", "Соколов", "Михайлов", "Новиков"
-            };
+        /// <summary>
+        /// Массив мужских фамилий для случайной генерации.
+        /// </summary>
+        private static readonly string[] _maleSurnames =
+        {
+            "Иванов", "Петров", "Матвеев", "Смирнов", "Кузнецов",
+            "Попов", "Васильев", "Соколов", "Михайлов", "Новиков"
+        };
 
-        private static readonly string[] FemaleNames =
-            {
-                "Алина", "Анна", "Екатерина", "Ольга", "Анастасия",
-                "Елена", "Дарья", "Наталья", "София", "Виктория"
-            };
+        /// <summary>
+        /// Массив женских имён для случайной генерации.
+        /// </summary>
+        private static readonly string[] _femaleNames =
+        {
+            "Алина", "Анна", "Екатерина", "Ольга", "Анастасия",
+            "Елена", "Дарья", "Наталья", "София", "Виктория"
+        };
 
-        private static readonly string[] FemaleSurnames =
-            {
-                "Иванова", "Петрова", "Матвеева", "Смирнова", "Кузнецова",
-                "Попова", "Васильева", "Соколова", "Михайлова", "Новикова"
-            };
+        /// <summary>
+        /// Массив женских фамилий для случайной генерации.
+        /// </summary>
+        private static readonly string[] _femaleSurnames =
+        {
+            "Иванова", "Петрова", "Матвеева", "Смирнова", "Кузнецова",
+            "Попова", "Васильева", "Соколова", "Михайлова", "Новикова"
+        };
 
         //TODO: XML+
         /// <summary>
@@ -289,21 +298,26 @@ namespace PersonLibrary
         /// <returns>Новый объект человека.</returns>
         public static Person GetRandomPerson()
         {
-            Random random = new Random();
+            Random random = Random.Shared;
+
+            Gender gender = random.Next(2) == 0
+                ? Gender.Male
+                : Gender.Female;
+
             //TODO: to const+
             int age = random.Next(MinRandomAge, MaxRandomAge + 1);
 
             //TODO: refactor+
-            Gender gender = random.Next(2) == 0 ? Gender.Male : Gender.Female;
+            string[] names = gender == Gender.Male
+                ? _maleNames
+                : _femaleNames;
 
-            string[] names = gender == Gender.Male ? MaleNames : FemaleNames;
-            string[] surnames = gender == Gender.Male ? MaleSurnames : FemaleSurnames;
+            string[] surnames = gender == Gender.Male
+                ? _maleSurnames
+                : _femaleSurnames;
 
-            int indexName = random.Next(names.Length);
-            int indexSurname = random.Next(surnames.Length);
-
-            string firstName = names[indexName];
-            string lastName = surnames[indexSurname];
+            string firstName = names[random.Next(names.Length)];
+            string lastName = surnames[random.Next(surnames.Length)];
 
             return new Person(firstName, lastName, age, gender);
         }
