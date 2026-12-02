@@ -54,10 +54,18 @@ namespace PersonLibrary
 
         //TODO: XML+
         /// <summary>
-        /// Создание приватных полей класса.
+        /// Имя человека.
         /// </summary>
-        private string _firstName;
-        private string _lastName;
+        private string _firstName = string.Empty;
+
+        /// <summary>
+        /// Фамилия человека.
+        /// </summary>
+        private string _lastName = string.Empty;
+
+        /// <summary>
+        /// Возраст человека.
+        /// </summary>
         private int _age;
         //TODO: remove+
 
