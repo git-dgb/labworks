@@ -88,24 +88,23 @@
         public void RemoveAt(int index)
         {
             //TODO: back resize+
-            if (index >= 0 && index < _count)
+            ValidateIndex(index);
+
+            for (int i = index; i < _count - 1; i++)
             {
-                for (int i = index; i < _count - 1; i++)
-                {
-                    _persons[i] = _persons[i + 1];
-                }
+                _persons[i] = _persons[i + 1];
+            }
 
-                _count--;
-                _persons[_count] = null!;
+            _count--;
+            _persons[_count] = null!;
 
-                if (_count < _persons.Length / 2 &&
-                    _persons.Length > InitialCapacity)
-                {
-                    int newCapacity = Math.Max(
-                        InitialCapacity, _persons.Length / 2);
+            if (_count < _persons.Length / 2 &&
+                _persons.Length > InitialCapacity)
+            {
+                int newCapacity = Math.Max(
+                    InitialCapacity, _persons.Length / 2);
 
-                    Resize(newCapacity);
-                }
+                Resize(newCapacity);
             }
         }
 
@@ -117,12 +116,9 @@
         /// <returns>Найденная персона или null.</returns>
         public Person? GetPerson(int index)
         {
-            if (index >= 0 && index < _count)
-            {
-                return _persons[index];
-            }
+            ValidateIndex(index);
 
-            return null;
+            return _persons[index];
         }
 
         /// <summary>
@@ -166,6 +162,23 @@
             }
 
             _persons = personsNew;
+        }
+
+        /// <summary>
+        /// Проверяет корректность индекса элемента списка.
+        /// </summary>
+        /// <param name="index">Проверяемый индекс.</param>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Индекс находится за пределами списка.
+        /// </exception>
+        private void ValidateIndex(int index)
+        {
+            if (index < 0 || index >= _count)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(index),
+                    "Индекс находится за пределами списка.");
+            }
         }
     }
 }
