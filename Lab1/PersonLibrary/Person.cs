@@ -1,4 +1,5 @@
 ﻿using System.Text.RegularExpressions;
+using System.IO;
 
 namespace PersonLibrary
 {
@@ -414,6 +415,28 @@ namespace PersonLibrary
 
             _firstName = validFirstName;
             _lastName = validLastName;
+        }
+
+        /// <summary>
+        /// Выводит приглашение и считывает строку данных.
+        /// </summary>
+        /// <param name="input">Источник ввода.</param>
+        /// <param name="output">Приёмник вывода.</param>
+        /// <param name="message">Приглашение ко вводу.</param>
+        /// <returns>Введённая строка.</returns>
+        /// <exception cref="EndOfStreamException">
+        /// Поток ввода завершён.
+        /// </exception>
+        private static string ReadRequiredLine(
+            IInputProvider input,
+            IOutputProvider output,
+            string message)
+        {
+            output.WriteLine(message);
+
+            return input.ReadLine()
+                ?? throw new EndOfStreamException(
+                    "Поток ввода завершён.");
         }
     }
 }
