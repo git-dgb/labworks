@@ -201,16 +201,17 @@ namespace PersonLibrary
 
         //TODO: refactor+
         /// <summary>
-        /// Выводит информацию о человеке в консоль.
+        /// Выводит информацию о человеке.
         /// </summary>
         /// <param name="output">Приёмник вывода.</param>
+        /// <exception cref="ArgumentNullException">
+        /// Не указан приёмник вывода.
+        /// </exception>
         public void Print(IOutputProvider output)
         {
-            output.WriteLine($"Имя: {FirstName}");
-            output.WriteLine($"Фамилия: {LastName}");
-            output.WriteLine($"Возраст: {Age}");
-            output.WriteLine($"Пол: {Gender}");
-            output.WriteLine(string.Empty);
+            ArgumentNullException.ThrowIfNull(output);
+
+            output.WriteLine(GetInfo());
         }
 
         //TODO: refactor+
