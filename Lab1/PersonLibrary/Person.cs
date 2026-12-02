@@ -303,29 +303,24 @@ namespace PersonLibrary
 
         /// <summary>
         /// Приводит имя или фамилию к нормализованному регистру.
-        /// Первая буква и буквы после пробела или дефиса становятся заглавными.
         /// </summary>
         /// <param name="input">Строка для нормализации.</param>
         /// <returns>Нормализованная строка.</returns>
         private static string NormalizeName(string input)
         {
-            input = input.ToLower();
+            char[] symbols = input.ToLowerInvariant().ToCharArray();
 
-            string result = "";
-
-            for (int i = 0; i < input.Length; i++)
+            for (int i = 0; i < symbols.Length; i++)
             {
-                if (i == 0 || input[i - 1] == ' ' || input[i - 1] == '-')
+                if (i == 0 ||
+                    symbols[i - 1] == ' ' ||
+                    symbols[i - 1] == '-')
                 {
-                    result += char.ToUpper(input[i]);
-                }
-                else
-                {
-                    result += input[i];
+                    symbols[i] = char.ToUpperInvariant(symbols[i]);
                 }
             }
 
-            return result;
+            return new string(symbols);
         }
     }
 }
