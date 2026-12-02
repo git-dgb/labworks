@@ -347,5 +347,27 @@ namespace PersonLibrary
                     "на одном алфавите.");
             }
         }
+
+        /// <summary>
+        /// Задаёт имя и фамилию человека.
+        /// Проверяет их корректность и совпадение алфавитов.
+        /// </summary>
+        /// <param name="firstName">Имя человека.</param>
+        /// <param name="lastName">Фамилия человека.</param>
+        /// <exception cref="ArgumentException">
+        /// Имя или фамилия некорректны либо написаны
+        /// разными алфавитами.
+        /// </exception>
+        public void SetFullName(string firstName, string lastName)
+        {
+            string validFirstName = ValidateName(firstName, "Имя");
+
+            string validLastName = ValidateName(lastName, "Фамилия");
+
+            EnsureSameLanguage(validFirstName, validLastName);
+
+            _firstName = validFirstName;
+            _lastName = validLastName;
+        }
     }
 }
