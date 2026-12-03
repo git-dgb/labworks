@@ -1,37 +1,41 @@
-﻿using PersonLibrary;
+﻿using Lab1;
+using PersonLibrary;
 using System;
 
 internal class Program
 {
-    //TODO: XML
+    //TODO: XML+
+    /// <summary>
+    /// Точка входа в программу.
+    /// </summary>
+    /// <param name="args">Аргументы командной строки.</param>
     private static void Main(string[] args)
     {
-        /// <summary>
-        /// Блок проверки ручного ввода персон.
-        /// </summary>
-        IInputProvider consoleInput = new ConsoleInputProvider();
-        IOutputProvider consoleOutput = new ConsoleOutputProvider();
-
         Person newPerson = new Person(
             "Иван", "Иванов", 0, Gender.Male);
 
-        newPerson.Read(consoleInput, consoleOutput);
-        newPerson.Print(consoleOutput);
+        try
+        {
+            ConsoleHelper.Read(newPerson);
+        }
+        catch (EndOfStreamException exception)
+        {
+            ConsoleHelper.WriteLine(exception.Message);
+            return;
+        }
 
-        WaitForKey();
+        ConsoleHelper.PrintPerson(newPerson);
 
-        /// <summary>
-        /// Создаём два списка персон.
-        /// </summary>
-        Console.WriteLine(
+        ConsoleHelper.WaitForKey();
+
+        ConsoleHelper.WaitForKey();
+
+        ConsoleHelper.WriteLine(
             "Создание двух списков персон, содержащих по три человека...");
 
         PersonList firstList = new PersonList();
         PersonList secondList = new PersonList();
 
-        /// <summary>
-        /// Создаём шесть случайных персон.
-        /// </summary>
         Person person1 = Person.GetRandomPerson();
         Person person2 = Person.GetRandomPerson();
         Person person3 = Person.GetRandomPerson();
@@ -39,12 +43,9 @@ internal class Program
         Person person5 = Person.GetRandomPerson();
         Person person6 = Person.GetRandomPerson();
 
-        WaitForKey();
+        ConsoleHelper.WaitForKey();
 
-        /// <summary>
-        /// Добавляем по три персоны в каждый список.
-        /// </summary>
-        Console.WriteLine("Заполнение списков и вывод их содержимого...");
+        ConsoleHelper.WriteLine("Заполнение списков и вывод их содержимого...");
 
         firstList.Add(person1);
         firstList.Add(person2);
@@ -54,15 +55,12 @@ internal class Program
         secondList.Add(person5);
         secondList.Add(person6);
 
-        PrintList(firstList, "Первый список:", consoleOutput);
-        PrintList(secondList, "Второй список:", consoleOutput);
+        ConsoleHelper.PrintList(firstList, "Первый список:");
+        ConsoleHelper.PrintList(secondList, "Второй список:");
 
-        WaitForKey();
+        ConsoleHelper.WaitForKey();
 
-        /// <summary>
-        /// Добавляем новую персону в первый список.
-        /// </summary>
-        Console.WriteLine("Добавление нового человека в первый список...");
+        ConsoleHelper.WriteLine("Добавление нового человека в первый список...");
 
         Person person7 = new Person(
             "Александр",
@@ -72,91 +70,40 @@ internal class Program
 
         firstList.Add(person7);
 
-        PrintList(
+        ConsoleHelper.PrintList(
             firstList,
-            "Первый список после добавления новой персоны:", 
-            consoleOutput);
+            "Первый список после добавления новой персоны:");
 
-        WaitForKey();
+        ConsoleHelper.WaitForKey();
 
-        /// <summary>
-        /// Получаем вторую персону первого списка
-        /// и добавляем ту же ссылку в конец второго списка.
-        /// </summary>
-        Console.WriteLine(
+        ConsoleHelper.WriteLine(
             "Копирование второго человека из первого списка " +
             "в конец второго списка...");
 
         Person personToCopy = firstList.GetPerson(1);
         secondList.Add(personToCopy);
 
-        PrintList(firstList, "Первый список:", consoleOutput);
-        PrintList(secondList, "Второй список:", consoleOutput);
+        ConsoleHelper.PrintList(firstList, "Первый список:");
+        ConsoleHelper.PrintList(secondList, "Второй список:");
 
-        WaitForKey();
+        ConsoleHelper.WaitForKey();
 
-        /// <summary>
-        /// Удаляем персону из первого списка.
-        /// Во втором списке ссылка на этот объект сохраняется.
-        /// </summary>
-        Console.WriteLine(
+        ConsoleHelper.WriteLine(
             "Удаление второго человека из первого списка...");
 
         firstList.Remove(personToCopy);
 
-        PrintList(firstList, "Первый список:", consoleOutput);
-        PrintList(secondList, "Второй список:", consoleOutput);
+        ConsoleHelper.PrintList(firstList, "Первый список:");
+        ConsoleHelper.PrintList(secondList, "Второй список:");
 
-        WaitForKey();
+        ConsoleHelper.WaitForKey();
 
-        /// <summary>
-        /// Очищаем второй список.
-        /// </summary>
-        Console.WriteLine("Очистка второго списка...");
+        ConsoleHelper.WriteLine("Очистка второго списка...");
 
         secondList.Clear();
 
-        PrintList(
+        ConsoleHelper.PrintList(
             secondList,
-            $"Второй список (количество человек — {secondList.Count}):", 
-            consoleOutput);
-    }
-
-    /// <summary>
-    /// Выводит содержимое списка с указанным заголовком.
-    /// </summary>
-    /// <param name="list">Выводимый список.</param>
-    /// <param name="title">Заголовок списка.</param>
-    /// <param name="output">Приёмник вывода.</param>
-    private static void PrintList(
-        PersonList list,
-        string title,
-        IOutputProvider output)
-    {
-        ArgumentNullException.ThrowIfNull(list);
-        ArgumentNullException.ThrowIfNull(output);
-
-        output.WriteLine(title);
-
-        for (int i = 0; i < list.Count; i++)
-        {
-            Person person = list.GetPerson(i);
-
-            person.Print(output);
-        }
-
-        output.WriteLine(string.Empty);
-    }
-
-    /// <summary>
-    /// Приостанавливает выполнение программы до нажатия клавиши.
-    /// </summary>
-    private static void WaitForKey()
-    {
-        Console.WriteLine(
-            "\nНажмите любую клавишу для продолжения...");
-
-        Console.ReadKey();
-        Console.WriteLine();
+            $"Второй список (количество человек — {secondList.Count}):");
     }
 }

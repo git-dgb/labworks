@@ -1,5 +1,4 @@
 ﻿using System.Text.RegularExpressions;
-using System.IO;
 
 namespace PersonLibrary
 {
@@ -224,79 +223,8 @@ namespace PersonLibrary
             Gender = gender;
         }
 
-        /// <summary>
-        /// Выводит информацию о человеке.
-        /// </summary>
-        /// <param name="output">Приёмник вывода.</param>
-        /// <exception cref="ArgumentNullException">
-        /// Не указан приёмник вывода.
-        /// </exception>
-        public void Print(IOutputProvider output)
-        {
-            ArgumentNullException.ThrowIfNull(output);
-
-            output.WriteLine(GetInfo());
-        }
-
         //TODO: refactor
-        /// <summary>
-        /// Считывает и проверяет данные о человеке.
-        /// При некорректном вводе запрашивает данные повторно.
-        /// </summary>
-        /// <param name="input">Источник ввода.</param>
-        /// <param name="output">Приёмник вывода.</param>
-        /// <exception cref="ArgumentNullException">
-        /// Источник ввода или приёмник вывода равен null.
-        /// </exception>
-        /// <exception cref="EndOfStreamException">
-        /// Поток ввода завершён до окончания ввода данных.
-        /// </exception>
-        /// <remarks>
-        /// Характеристики человека обновляются последовательно.
-        /// </remarks>
-        public void Read(
-            IInputProvider input,
-            IOutputProvider output)
-        {
-            ArgumentNullException.ThrowIfNull(input);
-            ArgumentNullException.ThrowIfNull(output);
-
-            ReadWithRetry(() =>
-            {
-                string firstName = ReadRequiredLine(
-                    input, output, "Введите имя человека:");
-
-                string lastName = ReadRequiredLine(
-                    input, output, "Введите фамилию человека:");
-
-                SetFullName(firstName, lastName);
-            }, output);
-
-            ReadWithRetry(() =>
-            {
-                string line = ReadRequiredLine(
-                    input, output,
-                    $"Введите возраст от {MinAge} до {MaxAge} лет:");
-
-                if (!int.TryParse(line, out int age))
-                {
-                    throw new FormatException(
-                        "Введите целое число.");
-                }
-
-                Age = age;
-            }, output);
-
-            ReadWithRetry(() =>
-            {
-                string line = ReadRequiredLine(
-                    input, output,
-                    "Введите пол человека " +
-                    "(1 — Мужской, 2 — Женский):");
-
-                Gender = ParseGender(line);
-            }, output);
-        }
+        //Read перенесён
 
         /// <summary>
         /// Создаёт человека со случайными характеристиками.
@@ -441,120 +369,15 @@ namespace PersonLibrary
         }
 
         //TODO: refactor
-        /// <summary>
-        /// Выводит приглашение и считывает строку данных.
-        /// </summary>
-        /// <param name="input">Источник ввода.</param>
-        /// <param name="output">Приёмник вывода.</param>
-        /// <param name="message">Приглашение ко вводу.</param>
-        /// <returns>Введённая строка.</returns>
-        /// <exception cref="EndOfStreamException">
-        /// Поток ввода завершён.
-        /// </exception>
-        private static string ReadRequiredLine(
-            IInputProvider input,
-            IOutputProvider output,
-            string message)
-        {
-            output.WriteLine(message);
-
-            return input.ReadLine()
-                ?? throw new EndOfStreamException(
-                    "Поток ввода завершён.");
-        }
+        //ReadRequiredLine перенесён
 
         //TODO: refactor
-        /// <summary>
-        /// Возвращает строковое представление информации
-        /// о человеке.
-        /// </summary>
-        /// <returns>
-        /// Строка, содержащая имя, фамилию, возраст и пол.
-        /// </returns>
-        /// <exception cref="InvalidOperationException">
-        /// Объект содержит неизвестное значение пола.
-        /// </exception>
-        public string GetInfo()
-        {
-            string genderText;
-
-            switch (Gender)
-            {
-                //TODO: RSDN
-                case Gender.Male:
-                    genderText = "Мужской";
-                    break;
-
-                    //TODO: RSDN
-                case Gender.Female:
-                    genderText = "Женский";
-                    break;
-
-                default:
-                    throw new InvalidOperationException(
-                        "Неизвестное значение пола.");
-            }
-
-            return $"{FirstName} {LastName}, " +
-                $"возраст: {Age}, пол: {genderText}";
-        }
+        //GetInfo
 
         //TODO: refactor
-        /// <summary>
-        /// Преобразует строковое представление пола
-        /// в значение перечисления Gender.
-        /// </summary>
-        /// <param name="input">Введённая строка.</param>
-        /// <returns>Значение пола человека.</returns>
-        /// <exception cref="ArgumentException">
-        /// Введено недопустимое значение.
-        /// </exception>
-        private static Gender ParseGender(string input)
-        {
-            return input.Trim().ToLowerInvariant() switch
-            {
-                "1" or "male" or "мужской" => Gender.Male,
-
-                "2" or "female" or "женский" => Gender.Female,
-
-                _ => throw new ArgumentException(
-                    "Введите 1 (Мужской) или 2 (Женский).")
-            };
-        }
+        //ParseGender
 
         //TODO: refactor 
-        /// <summary>
-        /// Повторяет действие до его успешного выполнения.
-        /// При ошибке ввода выводит соответствующее сообщение.
-        /// </summary>
-        /// <param name="action">Выполняемое действие.</param>
-        /// <param name="output">Приёмник вывода.</param>
-        /// <remarks>
-        /// Обрабатывает исключения
-        /// <see cref="ArgumentException"/> и
-        /// <see cref="FormatException"/>.
-        /// Остальные исключения передаются вызывающему коду.
-        /// </remarks>
-        private static void ReadWithRetry(
-            Action action,
-            IOutputProvider output)
-        {
-            while (true)
-            {
-                try
-                {
-                    action();
-                    return;
-                }
-                catch (ArgumentException exception)
-                {
-                    output.WriteLine($"Ошибка! {exception.Message}");
-                }
-                catch (FormatException exception)
-                {
-                    output.WriteLine($"Ошибка! {exception.Message}");
-                }
-            }
-        }
+        //ReadWithRetry
     }
 }
