@@ -18,47 +18,28 @@ namespace Lab1
         {
             ArgumentNullException.ThrowIfNull(person);
 
-            // Ввод имени и фамилии.
-            while (true)
+            ReadWithRetry(() =>
             {
                 string firstName = ReadLine("Введите имя человека:");
                 string lastName = ReadLine("Введите фамилию человека:");
 
-                try
-                {
-                    person.SetFullName(firstName, lastName);
-                    break;
-                }
-                catch (ArgumentException exception)
-                {
-                    Console.WriteLine($"Ошибка! {exception.Message}");
-                }
-            }
+                person.SetFullName(firstName, lastName);
+            });
 
-            // Ввод возраста.
-            while (true)
+            ReadWithRetry(() =>
             {
                 string line = ReadLine("Введите возраст человека:");
 
                 if (!int.TryParse(line, out int age))
                 {
-                    Console.WriteLine("Ошибка! Введите целое число.");
-                    continue;
+                    throw new ArgumentException(
+                        "Введите целое число.");
                 }
 
-                try
-                {
-                    person.Age = age;
-                    break;
-                }
-                catch (ArgumentOutOfRangeException exception)
-                {
-                    Console.WriteLine($"Ошибка! {exception.Message}");
-                }
-            }
+                person.Age = age;
+            });
 
-            // Ввод пола.
-            while (true)
+            ReadWithRetry(() =>
             {
                 string line = ReadLine(
                     "Введите пол человека (1 — Мужской, 2 — Женский):");
@@ -68,17 +49,17 @@ namespace Lab1
                 if (line == "1" || line == "male" || line == "мужской")
                 {
                     person.Gender = Gender.Male;
-                    break;
                 }
                 else if (line == "2" || line == "female" || line == "женский")
                 {
                     person.Gender = Gender.Female;
-                    break;
                 }
-
-                Console.WriteLine(
-                    "Ошибка! Введите 1 (Мужской) или 2 (Женский).");
-            }
+                else
+                {
+                    throw new ArgumentException(
+                        "Введите 1 (Мужской) или 2 (Женский).");
+                }
+            });
         }
 
         /// <summary>
@@ -176,6 +157,26 @@ namespace Lab1
         public static void WriteLine(string message)
         {
             Console.WriteLine(message);
+        }
+        /// <summary>
+        /// Повторяет действие до его успешного выполнения.
+        /// При некорректном вводе выводит сообщение об ошибке.
+        /// </summary>
+        /// <param name="action">Выполняемое действие.</param>
+        private static void ReadWithRetry(Action action)
+        {
+            while (true)
+            {
+                try
+                {
+                    action();
+                    return;
+                }
+                catch (ArgumentException exception)
+                {
+                    Console.WriteLine($"Ошибка! {exception.Message}");
+                }
+            }
         }
     }
 }

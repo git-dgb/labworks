@@ -1,6 +1,7 @@
 ﻿using Lab1;
 using PersonLibrary;
 using System;
+using System.IO;
 
 internal class Program
 {
@@ -25,8 +26,6 @@ internal class Program
         }
 
         ConsoleHelper.PrintPerson(newPerson);
-
-        ConsoleHelper.WaitForKey();
 
         ConsoleHelper.WaitForKey();
 

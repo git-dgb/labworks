@@ -21,7 +21,10 @@
         /// </summary>
         private Person[] _persons;
 
-        //TODO: XML
+        //TODO: XML+
+        /// <summary>
+        /// Поле, хранящее количество элементов в списке.
+        /// </summary>
         private int _count;
 
         /// <summary>
