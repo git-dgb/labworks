@@ -39,42 +39,8 @@ namespace PersonLibrary
         private const string EnglishNamePattern =
             @"\A[a-zA-Z]+(?:[ -][a-zA-Z]+)*\z";
 
-        //TODO: refactor
-        /// <summary>
-        /// Массив мужских имён для случайной генерации.
-        /// </summary>
-        private static readonly string[] _maleNames =
-        {
-            "Иван", "Александр", "Дмитрий", "Сергей", "Михаил",
-            "Андрей", "Максим", "Артём", "Никита", "Владимир"
-        };
-
-        /// <summary>
-        /// Массив мужских фамилий для случайной генерации.
-        /// </summary>
-        private static readonly string[] _maleSurnames =
-        {
-            "Иванов", "Петров", "Матвеев", "Смирнов", "Кузнецов",
-            "Попов", "Васильев", "Соколов", "Михайлов", "Новиков"
-        };
-
-        /// <summary>
-        /// Массив женских имён для случайной генерации.
-        /// </summary>
-        private static readonly string[] _femaleNames =
-        {
-            "Алина", "Анна", "Екатерина", "Ольга", "Анастасия",
-            "Елена", "Дарья", "Наталья", "София", "Виктория"
-        };
-
-        /// <summary>
-        /// Массив женских фамилий для случайной генерации.
-        /// </summary>
-        private static readonly string[] _femaleSurnames =
-        {
-            "Иванова", "Петрова", "Матвеева", "Смирнова", "Кузнецова",
-            "Попова", "Васильева", "Соколова", "Михайлова", "Новикова"
-        };
+        //TODO: refactor+
+        //Массивы перенесены в GetRandomPerson
 
         /// <summary>
         /// Имя человека.
@@ -223,20 +189,39 @@ namespace PersonLibrary
             Gender = gender;
         }
 
-        //TODO: refactor
+        //TODO: refactor+
         //Read перенесён
 
         /// <summary>
         /// Создаёт человека со случайными характеристиками.
         /// </summary>
         /// <returns>Новый объект класса Person.</returns>
-        /// <remarks>
-        /// Возраст генерируется в диапазоне от
-        /// <see cref="MinRandomAge"/> до
-        /// <see cref="MaxRandomAge"/> включительно.
-        /// </remarks>
         public static Person GetRandomPerson()
         {
+            string[] maleNames =
+            {
+                "Иван", "Александр", "Дмитрий", "Сергей", "Михаил",
+                "Андрей", "Максим", "Артём", "Никита", "Владимир"
+            };
+
+            string[] maleSurnames =
+            {
+                "Иванов", "Петров", "Матвеев", "Смирнов", "Кузнецов",
+                "Попов", "Васильев", "Соколов", "Михайлов", "Новиков"
+            };
+
+            string[] femaleNames =
+            {
+                "Алина", "Анна", "Екатерина", "Ольга", "Анастасия",
+                "Елена", "Дарья", "Наталья", "София", "Виктория"
+            };
+
+            string[] femaleSurnames =
+            {
+                "Иванова", "Петрова", "Матвеева", "Смирнова", "Кузнецова",
+                "Попова", "Васильева", "Соколова", "Михайлова", "Новикова"
+            };
+
             Random random = Random.Shared;
 
             Gender gender = random.Next(2) == 0
@@ -246,12 +231,12 @@ namespace PersonLibrary
             int age = random.Next(MinRandomAge, MaxRandomAge + 1);
 
             string[] names = gender == Gender.Male
-                ? _maleNames
-                : _femaleNames;
+                ? maleNames
+                : femaleNames;
 
             string[] surnames = gender == Gender.Male
-                ? _maleSurnames
-                : _femaleSurnames;
+                ? maleSurnames
+                : femaleSurnames;
 
             string firstName = names[random.Next(names.Length)];
             string lastName = surnames[random.Next(surnames.Length)];
@@ -368,16 +353,16 @@ namespace PersonLibrary
             _lastName = validLastName;
         }
 
-        //TODO: refactor
+        //TODO: refactor+
         //ReadRequiredLine перенесён
 
-        //TODO: refactor
-        //GetInfo
+        //TODO: refactor+
+        //GetInfo перенесён
 
-        //TODO: refactor
-        //ParseGender
+        //TODO: refactor+
+        //ParseGender перенесён
 
-        //TODO: refactor 
-        //ReadWithRetry
+        //TODO: refactor+
+        //ReadWithRetry перенесён
     }
 }
