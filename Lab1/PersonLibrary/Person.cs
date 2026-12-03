@@ -40,6 +40,7 @@ namespace PersonLibrary
         private const string EnglishNamePattern =
             @"\A[a-zA-Z]+(?:[ -][a-zA-Z]+)*\z";
 
+        //TODO: refactor
         /// <summary>
         /// Массив мужских имён для случайной генерации.
         /// </summary>
@@ -76,7 +77,6 @@ namespace PersonLibrary
             "Попова", "Васильева", "Соколова", "Михайлова", "Новикова"
         };
 
-        //TODO: XML+
         /// <summary>
         /// Имя человека.
         /// </summary>
@@ -91,7 +91,7 @@ namespace PersonLibrary
         /// Возраст человека.
         /// </summary>
         private int _age;
-        //TODO: remove+-
+
         /// <summary>
         /// Пол человека.
         /// </summary>
@@ -116,7 +116,6 @@ namespace PersonLibrary
             }
             set
             {
-                //TODO: validation+
                 SetFullName(value, _lastName);
             }
         }
@@ -140,7 +139,6 @@ namespace PersonLibrary
             }
             set
             {
-                //TODO: validation+
                 SetFullName(_firstName, value);
             }
         }
@@ -161,7 +159,6 @@ namespace PersonLibrary
             }
             set
             {
-                //TODO: validation+
                 if (value < MinAge || value > MaxAge)
                 {
                     throw new ArgumentOutOfRangeException(
@@ -227,7 +224,6 @@ namespace PersonLibrary
             Gender = gender;
         }
 
-        //TODO: refactor+
         /// <summary>
         /// Выводит информацию о человеке.
         /// </summary>
@@ -242,7 +238,7 @@ namespace PersonLibrary
             output.WriteLine(GetInfo());
         }
 
-        //TODO: refactor+
+        //TODO: refactor
         /// <summary>
         /// Считывает и проверяет данные о человеке.
         /// При некорректном вводе запрашивает данные повторно.
@@ -319,10 +315,8 @@ namespace PersonLibrary
                 ? Gender.Male
                 : Gender.Female;
 
-            //TODO: to const+
             int age = random.Next(MinRandomAge, MaxRandomAge + 1);
 
-            //TODO: refactor+
             string[] names = gender == Gender.Male
                 ? _maleNames
                 : _femaleNames;
@@ -446,6 +440,7 @@ namespace PersonLibrary
             _lastName = validLastName;
         }
 
+        //TODO: refactor
         /// <summary>
         /// Выводит приглашение и считывает строку данных.
         /// </summary>
@@ -468,6 +463,7 @@ namespace PersonLibrary
                     "Поток ввода завершён.");
         }
 
+        //TODO: refactor
         /// <summary>
         /// Возвращает строковое представление информации
         /// о человеке.
@@ -484,10 +480,12 @@ namespace PersonLibrary
 
             switch (Gender)
             {
+                //TODO: RSDN
                 case Gender.Male:
                     genderText = "Мужской";
                     break;
 
+                    //TODO: RSDN
                 case Gender.Female:
                     genderText = "Женский";
                     break;
@@ -501,6 +499,7 @@ namespace PersonLibrary
                 $"возраст: {Age}, пол: {genderText}";
         }
 
+        //TODO: refactor
         /// <summary>
         /// Преобразует строковое представление пола
         /// в значение перечисления Gender.
@@ -523,6 +522,7 @@ namespace PersonLibrary
             };
         }
 
+        //TODO: refactor 
         /// <summary>
         /// Повторяет действие до его успешного выполнения.
         /// При ошибке ввода выводит соответствующее сообщение.

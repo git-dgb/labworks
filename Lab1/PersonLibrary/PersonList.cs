@@ -16,11 +16,12 @@
         /// </summary>
         private const int InitialCapacity = 10;
 
-        //TODO: XML+
         /// <summary>
         /// Массив для хранения ссылок на объекты Person.
         /// </summary>
         private Person[] _persons;
+
+        //TODO: XML
         private int _count;
 
         /// <summary>
@@ -63,7 +64,6 @@
 
             if (_count == _persons.Length)
             {
-                //TODO: to const+
                 Resize(_persons.Length + GrowthStep);
             }
 
@@ -96,7 +96,6 @@
         /// </exception>
         public void RemoveAt(int index)
         {
-            //TODO: back resize+
             ValidateIndex(index);
 
             for (int i = index; i < _count - 1; i++)
@@ -107,6 +106,7 @@
             _count--;
             _persons[_count] = null!;
 
+            //TODO: to const
             if (_count < _persons.Length / 2 &&
                 _persons.Length > InitialCapacity)
             {

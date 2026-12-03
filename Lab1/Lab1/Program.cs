@@ -3,7 +3,7 @@ using System;
 
 internal class Program
 {
-    //TODO: XML+
+    //TODO: XML
     private static void Main(string[] args)
     {
         /// <summary>
@@ -122,7 +122,6 @@ internal class Program
             consoleOutput);
     }
 
-    //TODO: XML+
     /// <summary>
     /// Выводит содержимое списка с указанным заголовком.
     /// </summary>
@@ -149,7 +148,6 @@ internal class Program
         output.WriteLine(string.Empty);
     }
 
-    //TODO: XML+
     /// <summary>
     /// Приостанавливает выполнение программы до нажатия клавиши.
     /// </summary>
