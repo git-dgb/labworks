@@ -17,17 +17,9 @@ namespace PersonLibrary
         /// </summary>
         private const int MaxAge = 123;
 
-        //TODO: refactor
-        /// <summary>
-        /// Минимальный возраст при случайной генерации.
-        /// </summary>
-        private const int MinRandomAge = 18;
-
-        /// <summary>
-        /// Максимальный возраст при случайной генерации.
-        /// </summary>
-        private const int MaxRandomAge = 100;
-
+        //TODO: refactor+
+        //Удалены лишние константы допустимых возрастов
+        
         /// <summary>
         /// Шаблон имени или фамилии на русском языке.
         /// </summary>
@@ -223,7 +215,7 @@ namespace PersonLibrary
                 ? Gender.Male
                 : Gender.Female;
 
-            int age = random.Next(MinRandomAge, MaxRandomAge + 1);
+            int age = random.Next(MinAge, MaxAge + 1);
 
             string[] names = gender == Gender.Male
                 ? maleNames
@@ -346,6 +338,20 @@ namespace PersonLibrary
 
             _firstName = validFirstName;
             _lastName = validLastName;
+        }
+
+        /// <summary>
+        /// Проверяет корректность имени человека
+        /// и возвращает нормализованное имя.
+        /// </summary>
+        /// <param name="firstName">Проверяемое имя.</param>
+        /// <returns>Нормализованное имя человека.</returns>
+        /// <exception cref="ArgumentException">
+        /// Имя не соответствует требованиям.
+        /// </exception>
+        public static string ValidateFirstName(string firstName)
+        {
+            return ValidateName(firstName, "Имя");
         }
     }
 }

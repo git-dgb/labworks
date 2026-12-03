@@ -6,11 +6,11 @@
     /// </summary>
     public class PersonList
     {
-        //TODO: rename
+        //TODO: rename+
         /// <summary>
         /// Величина изменения вместимости массива.
         /// </summary>
-        private const int ChangeStep = 2;
+        private const int GrowthFactor = 2;
 
         /// <summary>
         /// Начальная и минимальная вместимость массива.
@@ -67,7 +67,7 @@
 
             if (_count == _persons.Length)
             {
-                Resize(_persons.Length * ChangeStep);
+                Resize(_persons.Length * GrowthFactor);
             }
 
             _persons[_count] = person;
@@ -109,11 +109,11 @@
             _count--;
             _persons[_count] = null!;
 
-            if (_count < _persons.Length / ChangeStep &&
+            if (_count < _persons.Length / GrowthFactor &&
                 _persons.Length > InitialCapacity)
             {
                 int newCapacity = Math.Max(
-                    InitialCapacity, _persons.Length / ChangeStep);
+                    InitialCapacity, _persons.Length / GrowthFactor);
 
                 Resize(newCapacity);
             }

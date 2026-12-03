@@ -3,6 +3,10 @@ using PersonLibrary;
 using System;
 using System.IO;
 
+/// <summary>
+/// Демонстрирует работу классов Person и PersonList
+/// и управляет последовательностью выполнения программы.
+/// </summary>
 internal class Program
 {
     /// <summary>

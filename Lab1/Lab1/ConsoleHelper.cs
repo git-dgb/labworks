@@ -4,7 +4,11 @@ using System.IO;
 
 namespace Lab1
 {
-    //TODO: XML
+    //TODO: XML+
+    /// <summary>
+    /// Предоставляет методы для консольного ввода и вывода
+    /// информации о людях и списках людей.
+    /// </summary>
     internal class ConsoleHelper
     {
         /// <summary>
@@ -19,10 +23,18 @@ namespace Lab1
         {
             ArgumentNullException.ThrowIfNull(person);
 
+            string firstName = string.Empty;
+
             ReadWithRetry(() =>
             {
-                string firstName = ReadLine("Введите имя человека:");
-                string lastName = ReadLine("Введите фамилию человека:");
+                firstName = Person.ValidateFirstName(
+                    ReadLine("Введите имя человека:"));
+            });
+
+            ReadWithRetry(() =>
+            {
+                string lastName = ReadLine(
+                    "Введите фамилию человека:");
 
                 person.SetFullName(firstName, lastName);
             });
@@ -107,18 +119,24 @@ namespace Lab1
 
             switch (person.Gender)
             {
-                //TODO: {}
+                //TODO: {}+
                 case Gender.Male:
+                {
                     genderText = "Мужской";
                     break;
+                }
 
                 case Gender.Female:
+                {
                     genderText = "Женский";
                     break;
+                }
 
                 default:
-                    throw new InvalidOperationException(
-                        "Неизвестное значение пола.");
+                {
+                        throw new InvalidOperationException(
+                            "Неизвестное значение пола.");
+                }
             }
 
             Console.WriteLine($"{person.FirstName} {person.LastName}, " +
