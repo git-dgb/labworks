@@ -5,7 +5,6 @@ using System.IO;
 
 internal class Program
 {
-    //TODO: XML+
     /// <summary>
     /// Точка входа в программу.
     /// </summary>

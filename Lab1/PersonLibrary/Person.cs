@@ -17,6 +17,7 @@ namespace PersonLibrary
         /// </summary>
         private const int MaxAge = 123;
 
+        //TODO: refactor
         /// <summary>
         /// Минимальный возраст при случайной генерации.
         /// </summary>
@@ -38,9 +39,6 @@ namespace PersonLibrary
         /// </summary>
         private const string EnglishNamePattern =
             @"\A[a-zA-Z]+(?:[ -][a-zA-Z]+)*\z";
-
-        //TODO: refactor+
-        //Массивы перенесены в GetRandomPerson
 
         /// <summary>
         /// Имя человека.
@@ -188,9 +186,6 @@ namespace PersonLibrary
             Age = age;
             Gender = gender;
         }
-
-        //TODO: refactor+
-        //Read перенесён
 
         /// <summary>
         /// Создаёт человека со случайными характеристиками.
@@ -352,17 +347,5 @@ namespace PersonLibrary
             _firstName = validFirstName;
             _lastName = validLastName;
         }
-
-        //TODO: refactor+
-        //ReadRequiredLine перенесён
-
-        //TODO: refactor+
-        //GetInfo перенесён
-
-        //TODO: refactor+
-        //ParseGender перенесён
-
-        //TODO: refactor+
-        //ReadWithRetry перенесён
     }
 }

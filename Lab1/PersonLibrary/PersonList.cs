@@ -6,6 +6,7 @@
     /// </summary>
     public class PersonList
     {
+        //TODO: rename
         /// <summary>
         /// Величина изменения вместимости массива.
         /// </summary>
@@ -21,7 +22,6 @@
         /// </summary>
         private Person[] _persons;
 
-        //TODO: XML+
         /// <summary>
         /// Поле, хранящее количество элементов в списке.
         /// </summary>
@@ -109,7 +109,6 @@
             _count--;
             _persons[_count] = null!;
 
-            //TODO: to const+
             if (_count < _persons.Length / ChangeStep &&
                 _persons.Length > InitialCapacity)
             {

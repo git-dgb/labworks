@@ -4,6 +4,7 @@ using System.IO;
 
 namespace Lab1
 {
+    //TODO: XML
     internal class ConsoleHelper
     {
         /// <summary>
@@ -46,18 +47,27 @@ namespace Lab1
 
                 line = line.Trim().ToLowerInvariant();
 
-                if (line == "1" || line == "male" || line == "мужской")
+                switch (line)
                 {
-                    person.Gender = Gender.Male;
-                }
-                else if (line == "2" || line == "female" || line == "женский")
-                {
-                    person.Gender = Gender.Female;
-                }
-                else
-                {
-                    throw new ArgumentException(
-                        "Введите 1 (Мужской) или 2 (Женский).");
+                    case "1":
+                    case "male":
+                    case "мужской":
+                    {
+                        person.Gender = Gender.Male;
+                        break;
+                    }
+                    case "2":
+                    case "female":
+                    case "женский":
+                    {
+                        person.Gender = Gender.Female;
+                        break;
+                    }
+                    default:
+                    {
+                        throw new ArgumentException(
+                                "Введите 1 (Мужской) или 2 (Женский).");
+                    }
                 }
             });
         }
@@ -97,6 +107,7 @@ namespace Lab1
 
             switch (person.Gender)
             {
+                //TODO: {}
                 case Gender.Male:
                     genderText = "Мужской";
                     break;
