@@ -17,9 +17,6 @@ namespace PersonLibrary
         /// </summary>
         private const int MaxAge = 123;
 
-        //TODO: refactor+
-        //Удалены лишние константы допустимых возрастов
-        
         /// <summary>
         /// Шаблон имени или фамилии на русском языке.
         /// </summary>

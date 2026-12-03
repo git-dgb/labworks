@@ -6,7 +6,6 @@
     /// </summary>
     public class PersonList
     {
-        //TODO: rename+
         /// <summary>
         /// Величина изменения вместимости массива.
         /// </summary>

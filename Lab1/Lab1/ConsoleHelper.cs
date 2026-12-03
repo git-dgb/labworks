@@ -4,7 +4,6 @@ using System.IO;
 
 namespace Lab1
 {
-    //TODO: XML+
     /// <summary>
     /// Предоставляет методы для консольного ввода и вывода
     /// информации о людях и списках людей.
@@ -119,7 +118,6 @@ namespace Lab1
 
             switch (person.Gender)
             {
-                //TODO: {}+
                 case Gender.Male:
                 {
                     genderText = "Мужской";
@@ -134,8 +132,8 @@ namespace Lab1
 
                 default:
                 {
-                        throw new InvalidOperationException(
-                            "Неизвестное значение пола.");
+                    throw new InvalidOperationException(
+                        "Неизвестное значение пола.");
                 }
             }
 
